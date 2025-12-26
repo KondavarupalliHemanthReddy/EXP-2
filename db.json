@@ -1,0 +1,48 @@
+{
+  "users": [
+    {
+      "id": "fc37",
+      "username": "hemanth",
+      "password": "1234"
+    },
+    {
+      "id": "a366",
+      "username": "Heman123",
+      "password": "12345"
+    },
+    {
+      "id": "d064",
+      "username": "sam",
+      "password": "123"
+    },
+    {
+      "id": "faee",
+      "username": "somu",
+      "password": "123"
+    },
+    {
+      "id": "17f3",
+      "username": "king",
+      "password": "123"
+    },
+    {
+      "id": "cdea",
+      "username": "om",
+      "password": "456"
+    },
+    {
+      "id": "39c3",
+      "username": "hello",
+      "password": "123"
+    }
+  ],
+  "expenses": [
+    {
+      "id": "37ee",
+      "userId": "a366",
+      "amount": 867,
+      "type": "income",
+      "date": "2025-12-06"
+    }
+  ]
+}

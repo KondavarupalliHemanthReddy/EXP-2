@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Register</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="parent">
+    <div class="solid-circle"></div>
+
+    <!-- Header -->
+    <div class="header-home">
+        <h3 class="m-0" style="color: white;">Expense Tracker <img src="logo.jpg" width="35"></h3>
+        <a href="index.html"><button class="btn btn-md" style="background-color: white;">Login</button></a>
+    </div>
+
+    <!-- Card UI -->
+    <div class="main-content">
+
+        <h3 class="main-content-text" style="margin-bottom: 25px;">
+            Create Account👋
+        </h3>
+
+        <!-- Username -->
+        <div class="form-floating mb-3">
+            <input type="text" id="reg-username" class="form-control" placeholder="username">
+            <label for="reg-username">Username</label>
+        </div>
+
+        <!-- Password -->
+        <div class="form-floating mb-3">
+            <input type="password" id="reg-password" class="form-control" placeholder="password">
+            <label for="reg-password">Password</label>
+        </div>
+
+        <!-- Register Button -->
+        <button class="btn btn-sm" style="
+            width: 100%;
+            background: #007bff;
+            color: #fff;
+            border-radius: 12px;
+            padding: 10px;
+            font-size: 17px;
+            font-weight: 600;"
+        onclick="register()">Register</button>
+
+        <p class="mt-3">
+            Already have an account?
+            <a href="index.html">Login</a>
+        </p>
+    </div>
+</div>
+
+<script>
+async function register() {
+    const username = document.getElementById("reg-username").value;
+    const password = document.getElementById("reg-password").value;
+
+    if (!username || !password) {
+        alert("Please fill all fields");
+        return;
+    }
+
+    try {
+        // Check if user already exists
+        const res = await fetch(
+            `http://localhost:3000/users?username=${username}`
+        );
+        const users = await res.json();
+
+        if (users.length > 0) {
+            alert("Username already exists!");
+            return;
+        }
+        alert("Registration successful!");
+
+        // Save new user
+        await fetch("http://localhost:3000/users", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ username, password })
+        });
+
+        
+        window.location.href = "index.html";
+
+    } catch (error) {
+        alert("Server error. Please try again.");
+        console.error(error);
+    }
+}
+</script>
+
+</body>
+</html>
